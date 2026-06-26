@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童多元智能测评 - 发现孩子的独特超能力</title>
+    <meta name="description" content="基于霍华德·加德纳多元智能理论，针对6-12岁儿童进行专业适配的多元智能测评系统。帮助家长了解孩子的语言、数理、空间、运动、音乐、人际、内省与自然智能优势。">
+    
+    <!-- 引入样式表 -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 引入核心脚本 -->
+    <script defer src="app.js"></script>
+</head>
+<body>
+
+    <!-- 网页顶栏 -->
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <span class="brand-icon">🌟</span>
+                <div>
+                    <h1>儿童多元智能测评</h1>
+                    <p>Discovering Multiple Intelligences</p>
+                </div>
+            </div>
+            <div class="header-action">
+                <!-- 预留操作按钮或指示器 -->
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体内容容器 -->
+    <main>
+        
+        <!-- 1. 欢迎页/信息录入视图 -->
+        <section id="welcome-view" class="view-panel glass-panel active">
+            <div class="welcome-container">
+                <div class="welcome-title-box">
+                    <span class="title-tag">国际权威测评理论</span>
+                    <h2>发现孩子的独特“超能力”</h2>
+                    <p class="subtitle">每个孩子都是独一无二的。本测试严格按照霍华德·加德纳博士的“多元智能”理论设计，专门适配 6-12 岁儿童，帮您探索孩子的天赋特长与最适合的学习方法。</p>
+                </div>
+
+                <!-- 基本信息配置表单 -->
+                <div class="setup-form">
+                    <div class="form-group">
+                        <label for="child-name">👦 孩子姓名 / 昵称：</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✏️</span>
+                            <input type="text" id="child-name" placeholder="请输入孩子的昵称（例如：小宝）" maxlength="12">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="child-age">🎂 孩子年龄 (6-12岁)：</label>
+                        <div class="slider-container">
+                            <input type="range" id="child-age" min="6" max="12" value="9">
+                            <div id="age-display" class="age-display-badge">9 岁</div>
+                        </div>
+                        <div class="age-guide-box">
+                            <p id="age-guide-text">💡 孩子理解能力棒极了，可以自己独立阅读并快速作答。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8大智能预览 -->
+                <div class="welcome-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">💬</span>
+                        <div class="feature-text">
+                            <h4>语言智能</h4>
+                            <p>善于阅读写作与故事表达</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🔢</span>
+                        <div class="feature-text">
+                            <h4>数理逻辑</h4>
+                            <p>逻辑推理与科学探索能力</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🎨</span>
+                        <div class="feature-text">
+                            <h4>空间几何</h4>
+                            <p>三维构建与色彩美感表达</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🏃‍♂️</span>
+                        <div class="feature-text">
+                            <h4>身体运动</h4>
+                            <p>体育运动与精细手工操作</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="welcome-actions">
+                    <button id="start-btn" class="btn btn-primary">
+                        <span>开始测试 (共40题)</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+
+                <!-- 历史评测记录 -->
+                <div class="history-section">
+                    <h3>📂 历史测评报告 (本机缓存)</h3>
+                    <div id="history-records-list" class="history-records-list">
+                        <!-- 动态载入历史记录项 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 测评进行中视图 -->
+        <section id="test-view" class="view-panel glass-panel">
+            <div class="test-container">
+                <!-- 进度指示 -->
+                <div class="test-header-bar">
+                    <span id="progress-text">已完成 0 / 40 题</span>
+                    <span>请根据孩子的真实喜好和习惯作答</span>
+                </div>
+                <div class="test-progress-container">
+                    <div id="test-progress-fill" class="test-progress-fill"></div>
+                    <span id="progress-avatar" class="progress-char-node">🛸</span>
+                </div>
+
+                <!-- 答题卡片主体 -->
+                <div class="quiz-card-box">
+                    <div class="badge-wrapper">
+                        <span id="question-badge" class="quiz-badge" style="background-color: var(--accent-blue);">💬 语言智能</span>
+                    </div>
+
+                    <div class="quiz-question-box">
+                        <h3 id="question-text">我非常喜欢听好听的故事、看课外书，或者向别人讲笑话。</h3>
+                        <p id="question-en-text" class="en-sub">I love listening to stories, reading books, or telling jokes.</p>
+                    </div>
+
+                    <!-- 选项按钮网格 -->
+                    <div class="options-emoji-grid">
+                        <button class="option-emoji-btn" data-score="5">
+                            <span class="emoji-pic">🤩</span>
+                            <span class="emoji-label">极其符合</span>
+                        </button>
+                        <button class="option-emoji-btn" data-score="4">
+                            <span class="emoji-pic">🙂</span>
+                            <span class="emoji-label">比较符合</span>
+                        </button>
+                        <button class="option-emoji-btn" data-score="3">
+                            <span class="emoji-pic">😐</span>
+                            <span class="emoji-label">一般符合</span>
+                        </button>
+                        <button class="option-emoji-btn" data-score="2">
+                            <span class="emoji-pic">🙁</span>
+                            <span class="emoji-label">不太符合</span>
+                        </button>
+                        <button class="option-emoji-btn" data-score="1">
+                            <span class="emoji-pic">😡</span>
+                            <span class="emoji-label">根本不符</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 底栏操作按钮 -->
+                <div class="test-actions">
+                    <button id="prev-btn" class="btn btn-secondary">
+                        <span>⇠</span>
+                        <span>上一题</span>
+                    </button>
+                    <span class="muted-counter">第 <span id="current-index-num">1</span> / 40 题</span>
+                    <button class="btn btn-secondary restart-btn">
+                        <span>重新开始</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 评测报告详情视图 -->
+        <section id="report-view" class="view-panel glass-panel">
+            <div class="report-container">
+                <!-- 打印专有页眉 (仅在 window.print() 激活时渲染) -->
+                <div class="print-only-header">
+                    <h1>儿童多元智能测评报告</h1>
+                    <span>权威测评 · 科学育儿</span>
+                </div>
+
+                <!-- 简明总览 -->
+                <div class="report-summary-panel">
+                    <div>
+                        <h2><span id="report-child-name">小宝</span> 的多元智能探险图谱</h2>
+                        <div class="child-meta-row">
+                            <span class="meta-item">🎂 孩子年龄: <strong id="report-child-age">9 岁</strong></span>
+                            <span class="meta-item">📅 测评日期: <strong id="report-date">2026-06-26</strong></span>
+                        </div>
+                    </div>
+                    <div>
+                        <!-- 可用于放说明 -->
+                    </div>
+                </div>
+
+                <!-- 核心数据网格 (雷达图与超能力徽章) -->
+                <div class="report-dashboard-grid">
+                    <!-- 雷达图展示卡 -->
+                    <div class="radar-card">
+                        <h3>📊 8大智能探险雷达图</h3>
+                        <div class="radar-chart-container">
+                            <svg id="radar-svg" viewBox="0 0 340 340"></svg>
+                        </div>
+                    </div>
+
+                    <!-- 前三项超能力 -->
+                    <div class="superpower-combo-section">
+                        <h3>👑 核心优势“超能力组合”</h3>
+                        <div id="superpower-combo-box" class="superpower-cards-grid">
+                            <!-- 动态加载Top 3 优势智能卡片 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 智能细化分析列表 (折叠展示) -->
+                <h3 class="details-section-title">🔍 各智能维度深度剖析与育儿建议</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">点击下方各个维度，可展开查看详细的潜质画像、适合学习技巧、亲子共练指南以及兴趣倾向：</p>
+                
+                <div id="report-details-accordion" class="report-details-accordion">
+                    <!-- 动态加载8个智能维度的剖析折叠板 -->
+                </div>
+
+                <!-- 操作按钮底栏 -->
+                <div class="report-action-footer">
+                    <button class="btn btn-secondary restart-btn">
+                        <span>重新开始测评</span>
+                    </button>
+                    <button id="print-btn" class="btn btn-primary">
+                        <span>导出PDF</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
